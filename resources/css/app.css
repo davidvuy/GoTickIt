@@ -43,6 +43,117 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
+/*
+ * Mobile-first: de app is gemaakt voor een gsm (Figma = 390px breed).
+ * Op een laptop zetten we hem in het midden, anders worden alle regels te lang.
+ */
+.app {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 var(--page-padding) 32px;
+}
+
+/* ---------- Header ---------- */
+
+.app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 44px;
+    margin-top: calc(12px + env(safe-area-inset-top));
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.brand-logo {
+    display: grid;
+    place-items: center;
+    width: 35px;
+    height: 35px;
+    border-radius: 11px;
+    background: var(--lime);
+    color: var(--ink);
+}
+
+.brand-name {
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.avatar-button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--ink);
+}
+
+/* ---------- Pagina-inhoud ---------- */
+
+.app-main {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 8px;
+}
+
+.page-heading h1 {
+    font-size: 36px;
+    line-height: 43px;
+    font-weight: 700;
+}
+
+.page-heading p,
+.muted {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--light-muted);
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.section-heading h2 {
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px;
+    border-radius: 20px;
+    background: var(--card);
+    box-shadow: 0 5px 12px rgb(0 0 0 / 0.18);
+}
+
+.card-icon {
+    color: var(--lime);
+    margin-bottom: 6px;
+}
+
+.card-title {
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.card-text {
+    font-size: 13px;
+    color: var(--light-muted);
+    margin-bottom: 8px;
+}
+
 /* Duidelijke focusrand voor wie met het toetsenbord navigeert */
 a:focus-visible {
     outline: 2px solid var(--lime);
