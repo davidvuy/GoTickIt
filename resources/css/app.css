@@ -1,9 +1,50 @@
+/*
+ * Stijl van GoTickIT.
+ * Tailwind zat al in het Laravel-skelet. We houden het voor de reset
+ * (gelijke basis in elke browser), maar schrijven onze eigen stijl
+ * hieronder in gewone CSS, zodat iedereen in het team ze kan lezen.
+ */
 @import 'tailwindcss';
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Kleuren uit Figma (Design system / GoTickIT). Aanpassen = hier, niet in de pagina's. */
+:root {
+    --white: #ffffff;
+    --lime: #cdf746;
+    --light-muted: #dde4e4;
+    --ink: #141719;
+    --night: #13191b;
+    --night-2: #20282b;
+    --card: #2f3639;
+    --red-ink: #6e201e;
+    --pink: #ffe1dd;
+    --gold: #ffd36a;
+    --peach: #fff0d8;
+    --forest: #07513d;
+    --mint: #e1f2e5;
+
+    --page-padding: 22px;
+    --nav-height: 67px;
+}
+
+html {
+    background: var(--night);
+}
+
+body {
+    min-height: 100dvh;
+    color: var(--white);
+    background: linear-gradient(90deg, var(--night-2), var(--night));
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Duidelijke focusrand voor wie met het toetsenbord navigeert */
+a:focus-visible {
+    outline: 2px solid var(--lime);
+    outline-offset: 2px;
 }
