@@ -1,6 +1,6 @@
 {{--
     Hoofdlayout van GoTickIT. Elke pagina gebruikt deze via @extends('layouts.app').
-    Zo staat de header op één plek en hoeft niemand die per pagina te kopiëren.
+    Zo staan de header en de onderbalk op één plek en hoeft niemand die per pagina te kopiëren.
 --}}
 <!DOCTYPE html>
 <html lang="nl">
@@ -22,15 +22,41 @@
                 <span class="brand-logo"><x-icon name="leaf" size="22" /></span>
                 <span class="brand-name">GoTickIT</span>
             </a>
-            {{-- Wordt een link naar Instellingen zodra die pagina bestaat --}}
-            <span class="avatar-button" aria-label="Profiel">
+            {{-- Profielrondje: in Figma gaat dit naar Instellingen --}}
+            <a href="{{ route('instellingen') }}" class="avatar-button" aria-label="Instellingen">
                 <x-icon name="user" size="24" />
-            </span>
+            </a>
         </header>
 
         <main class="app-main">
             @yield('content')
         </main>
+
+        {{--
+            Onderbalk met de 4 hoofdschermen, zelfde volgorde als in Figma.
+            Wil je een tab toevoegen of hernoemen? Dan pas je alleen dit lijstje aan.
+        --}}
+        @php
+            $tabs = [
+                ['route' => 'home', 'label' => 'Vandaag', 'icon' => 'home'],
+                ['route' => 'scan', 'label' => 'Scan', 'icon' => 'scan'],
+                ['route' => 'voorraad', 'label' => 'Voorraad', 'icon' => 'box'],
+                ['route' => 'koken', 'label' => 'Koken', 'icon' => 'cook'],
+            ];
+        @endphp
+        <nav class="bottom-nav" aria-label="Hoofdmenu">
+            @foreach ($tabs as $tab)
+                {{-- routeIs() checkt op welke pagina je nu zit, die tab kleurt dan lime --}}
+                @php($active = request()->routeIs($tab['route']))
+                {{-- aria-current zodat een schermlezer ook zegt welke tab open staat --}}
+                <a href="{{ route($tab['route']) }}"
+                   class="bottom-nav-item {{ $active ? 'is-active' : '' }}"
+                   @if ($active) aria-current="page" @endif>
+                    <x-icon :name="$tab['icon']" size="23" />
+                    <span>{{ $tab['label'] }}</span>
+                </a>
+            @endforeach
+        </nav>
     </div>
 </body>
 </html>

@@ -50,7 +50,9 @@ body {
 .app {
     max-width: 480px;
     margin: 0 auto;
-    padding: 0 var(--page-padding) 32px;
+    padding: 0 var(--page-padding);
+    /* Extra ruimte onderaan, anders valt de laatste kaart achter de onderbalk */
+    padding-bottom: calc(var(--nav-height) + 32px + env(safe-area-inset-bottom));
 }
 
 /* ---------- Header ---------- */
@@ -152,6 +154,65 @@ body {
     font-size: 13px;
     color: var(--light-muted);
     margin-bottom: 8px;
+}
+
+/* Knoppen minstens 44px hoog, kleiner is lastig tikken met je duim */
+.button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: 22px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.button-lime {
+    background: var(--lime);
+    color: var(--ink);
+}
+
+/* ---------- Onderbalk ---------- */
+
+/*
+ * position: fixed zodat de balk blijft staan als je scrolt.
+ * safe-area-inset-bottom: op een iPhone zit onderaan die home-streep,
+ * zonder dit zou de balk erover vallen.
+ * left 50% + translateX(-50%) is een klassiek trucje om iets te centreren.
+ */
+.bottom-nav {
+    position: fixed;
+    left: 50%;
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    width: calc(100% - 30px);
+    max-width: 450px;
+    height: var(--nav-height);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    padding: 5px 10px;
+    border-radius: 23px;
+    background: var(--night-2);
+    box-shadow: 0 5px 12px rgb(0 0 0 / 0.16);
+}
+
+.bottom-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    border-radius: 19px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--white);
+}
+
+.bottom-nav-item.is-active {
+    background: var(--lime);
+    color: var(--ink);
 }
 
 /* Duidelijke focusrand voor wie met het toetsenbord navigeert */

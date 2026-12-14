@@ -18,6 +18,8 @@
         <x-icon name="bag" size="32" class="card-icon" />
         <h2 class="card-title">Je keuken is nog leeg</h2>
         <p class="card-text">Voeg je eerste boodschappen toe.</p>
+        {{-- Gaat voorlopig naar de "komt later"-pagina van Scan --}}
+        <a href="{{ route('scan') }}" class="button button-lime">Scan je eerste ticket</a>
     </section>
 
     <section>
