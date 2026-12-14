@@ -12,6 +12,17 @@
 
     <title>@yield('title', 'Vandaag') · GoTickIT</title>
 
+    {{-- Maakt de app installeerbaar op gsm --}}
+    <link rel="manifest" href="/manifest.json">
+    {{-- Kleur van de statusbalk bovenaan op Android, zelfde als onze onderbalk --}}
+    <meta name="theme-color" content="#20282b">
+
+    {{-- iPhones negeren een deel van het manifest, daarom deze extra regels voor iOS --}}
+    <link rel="apple-touch-icon" href="/icons/icon-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="GoTickIT">
+
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
