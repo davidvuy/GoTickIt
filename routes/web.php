@@ -2,16 +2,15 @@
 
 use Illuminate\Support\Facades\Route;
 
-// Startscherm van de app (tab "Vandaag").
 Route::view('/', 'home')->name('home');
+Route::view('/voorraad', 'voorraad')->name('voorraad');
 
-// De andere tabs uit de onderbalk. De echte schermen bouwen we later,
-// voorlopig tonen ze gewoon een "komt later"-pagina.
-// Hou de namen (voorraad, scan, ...) zo: de layout linkt ernaar via route('...'),
-// dus als je later een controller koppelt, moet je verder niets aanpassen.
-Route::view('/voorraad', 'coming-soon', ['title' => 'Voorraad'])->name('voorraad');
-Route::view('/scan', 'coming-soon', ['title' => 'Scan'])->name('scan');
-Route::view('/koken', 'coming-soon', ['title' => 'Koken'])->name('koken');
+Route::view('/scan', 'coming-soon', [
+    'title' => 'Producten toevoegen',
+    'message' => 'In deze versie kan je nog geen ticket scannen of een foto kiezen.',
+])->name('scan');
 
-// Het profielrondje rechtsboven brengt je hier.
-Route::view('/instellingen', 'coming-soon', ['title' => 'Instellingen'])->name('instellingen');
+Route::view('/instellingen', 'coming-soon', [
+    'title' => 'Instellingen',
+    'message' => 'Je kan je instellingen nog niet aanpassen.',
+])->name('instellingen');
