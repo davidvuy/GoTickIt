@@ -31,7 +31,7 @@ class DatabaseSchemaTest extends TestCase
             'receipts' => ['id', 'user_id', 'scan_id', 'store_name', 'purchase_date', 'confirmed_at'],
             'inventory_items' => [
                 'id', 'user_id', 'product_id', 'receipt_id', 'leftover_name', 'brand', 'lot_number',
-                'quantity', 'unit', 'location', 'expiry_date', 'expiry_type', 'created_at',
+                'quantity', 'unit', 'location', 'is_opened', 'check_on', 'expiry_date', 'expiry_type', 'created_at',
             ],
             'stock_changes' => ['id', 'inventory_item_id', 'type', 'amount', 'recipe_id', 'request_key', 'created_at'],
             'recipes' => ['id', 'title', 'portions', 'instructions'],
@@ -78,7 +78,7 @@ class DatabaseSchemaTest extends TestCase
         StockChange::create([
             'inventory_item_id' => $item->id,
             'type' => StockChangeType::Used,
-            'amount' => -0.5,
+            'amount' => 0.5,
             'recipe_id' => $recept->id,
             'request_key' => 'req-1',
         ]);
