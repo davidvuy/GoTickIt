@@ -26,12 +26,15 @@ class NavigationTest extends TestCase
     {
         $this->get('/')->assertSeeInOrder(['href="'.route('scan').'"', 'Scan je eerste ticket'], false);
         $this->get('/voorraad')->assertSeeInOrder(['href="'.route('scan').'"', 'Producten toevoegen'], false);
-        $this->get('/scan')->assertSeeText('Producten toevoegen');
+        $this->get('/scan')->assertSeeText('Producten toevoegen')
+            ->assertSeeInOrder(['href="'.route('home').'" class="button', 'Terug naar Vandaag'], false);
     }
 
     public function test_instellingen_is_bereikbaar_via_het_profiel(): void
     {
         $this->get('/')->assertSee('href="'.route('instellingen').'"', false);
-        $this->get('/instellingen')->assertOk()->assertDontSee('aria-current="page"', false);
+        $this->get('/instellingen')->assertOk()
+            ->assertSeeText('Instellingen')
+            ->assertDontSee('aria-current="page"', false);
     }
 }

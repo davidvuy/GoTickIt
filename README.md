@@ -1,34 +1,29 @@
 # GoTickIT
 
-Schoolproject voor IT Project (2de jaar Toegepaste Informatica, EhB).
-GoTickIT wordt een webapp om minder eten te verspillen. Het project staat nog aan het begin:
-dit is de basis waarop we verder bouwen.
+Met GoTickIT willen we bijhouden wat er thuis nog ligt en wat eerst op moet. We maken de app voor IT Project aan de EhB met Laravel 13, Blade en MySQL.
 
-## Waarmee we bouwen
+## Lokaal starten
 
-- **Laravel 13 (PHP):** login, validatie en database-toegang zitten er al in.
-- **Blade, CSS en JavaScript:** de schermen zitten in dezelfde Laravel-app, zo is er maar één project.
-- **MySQL:** onze database, zowel om in te werken als voor de tests.
-
-## Het project op je eigen computer zetten
-
-Je hebt nodig: PHP 8.3 of nieuwer met Composer, Node.js 20 of nieuwer, MySQL 8 en Git.
+We gebruiken Git, PHP 8.3 of hoger, Composer en MySQL 8. Voor Vite heb je Node.js 20 (vanaf 20.19) of minstens 22.12 nodig.
 
 ```bash
-git clone <link-naar-deze-repo> gotickit
-cd gotickit
+git clone https://github.com/davidvuy/GoTickIt.git
+cd GoTickIt
 composer install
 npm ci
 cp .env.example .env
 php artisan key:generate
 ```
 
-Maak in MySQL twee databases: `gotickit_dev` om in te werken en `gotickit_test` voor de tests.
-Zet je eigen MySQL-gebruiker en wachtwoord in `.env` (dat bestand gaat nooit naar GitHub).
+Maak in MySQL twee databanken aan. We werken in `gotickit_dev`. De tests gebruiken `gotickit_test` en mogen die leegmaken.
+
+Vul je MySQL-gebruikersnaam en wachtwoord in bij `DB_USERNAME` en `DB_PASSWORD` in `.env`.
 
 ```bash
-php artisan migrate    # maakt de tabellen
-npm run dev            # in een eerste terminal
-php artisan serve      # in een tweede terminal, open daarna http://localhost:8000
-php artisan test       # de tests uitvoeren
+php artisan migrate
+npm run build
+php artisan test
+php artisan serve
 ```
+
+Open [localhost:8000](http://localhost:8000). Als je aan de schermen werkt, kan je in een tweede terminal `npm run dev` laten draaien.
