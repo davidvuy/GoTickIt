@@ -15,7 +15,6 @@ return new class extends Migration
             $table->id();
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
-            // Schema: PasswordHash. Laravel bewaart hier altijd een hash, nooit het wachtwoord zelf.
             $table->string('password');
             $table->rememberToken();
             $table->timestamps();

@@ -7,9 +7,6 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-/**
- * Logboek: een rij wordt enkel toegevoegd, nooit aangepast.
- */
 #[Fillable(['inventory_item_id', 'type', 'amount', 'recipe_id', 'request_key'])]
 class StockChange extends Model
 {

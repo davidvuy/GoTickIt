@@ -10,7 +10,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 #[Fillable(['name', 'normalized_name', 'category', 'default_unit'])]
 class Product extends Model
 {
-    // WAAROM: deze tabel heeft geen created_at/updated_at (zie DATABASE.md).
     public $timestamps = false;
 
     /** @return HasMany<InventoryItem, $this> */

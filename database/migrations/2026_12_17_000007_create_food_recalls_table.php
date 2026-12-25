@@ -4,7 +4,6 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-// Zie DATABASE.md voor het volledige schema.
 return new class extends Migration
 {
     public function up(): void

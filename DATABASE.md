@@ -8,7 +8,7 @@ Koop je twee pakken melk op hetzelfde ticket, dan staat melk één keer in `prod
 
 ## De databank bijwerken
 
-Controleer eerst of je in `.env` de juiste databank hebt gekozen. Gebruik `php artisan migrate` om de ontbrekende migraties uit te voeren. Voor de tests gebruikt `php artisan test` de aparte databank `gotickit_test`.
+Voer `php artisan migrate` uit. Heb je nog een kolom `users.name`? Die wordt optioneel. Bestaande namen blijven bewaard. Bij een nieuwe installatie is er geen naamveld.
 
 Staat dezelfde `request_key` al twee keer bij dezelfde aankoop? Dan stopt de migratie. Kijk die regels na voor je opnieuw probeert. De migratie verwijdert zelf geen gegevens.
 

@@ -16,9 +16,6 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
 
-/**
- * Controleert dat de migraties exact DATABASE.md volgen en dat de constraints werken.
- */
 class DatabaseSchemaTest extends TestCase
 {
     use RefreshDatabase;
@@ -46,10 +43,16 @@ class DatabaseSchemaTest extends TestCase
             $this->assertTrue(Schema::hasColumns($tabel, $kolommen), "Kolommen van {$tabel} kloppen niet");
         }
 
-        // Enkel CreatedAt in het schema, dus geen updated_at.
         $this->assertFalse(Schema::hasColumn('inventory_items', 'updated_at'));
         $this->assertFalse(Schema::hasColumn('stock_changes', 'updated_at'));
         $this->assertFalse(Schema::hasColumn('users', 'name'));
+    }
+
+    public function test_een_account_heeft_geen_naam_nodig(): void
+    {
+        $user = User::create(['email' => 'melk@example.test', 'password' => 'testwachtwoord']);
+
+        $this->assertSame('melk@example.test', $user->fresh()->email);
     }
 
     public function test_relaties_werken_van_kasticket_tot_terugroepactie(): void
