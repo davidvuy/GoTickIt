@@ -1,9 +1,188 @@
 @import 'tailwindcss';
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+    --white: #ffffff;
+    --lime: #cdf746;
+    --light-muted: #dde4e4;
+    --ink: #141719;
+    --night: #13191b;
+    --night-2: #20282b;
+    --card: #333b3d;
+    --red-ink: #6e201e;
+    --pink: #ffe1dd;
+    --gold: #ffd36a;
+    --peach: #fff0d8;
+    --forest: #07513d;
+    --mint: #e1f2e5;
+
+    --page-padding: 22px;
+    --nav-height: 67px;
+}
+
+html {
+    background: var(--night);
+}
+
+body {
+    min-height: 100dvh;
+    color: var(--white);
+    background: linear-gradient(90deg, var(--night-2), var(--night));
+    -webkit-font-smoothing: antialiased;
+}
+
+.app {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: calc(6px + env(safe-area-inset-top)) var(--page-padding);
+    /* Laat de laatste knop boven de vaste onderbalk uitkomen. */
+    padding-bottom: calc(var(--nav-height) + 32px + env(safe-area-inset-bottom));
+}
+
+.app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 44px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.brand-logo {
+    display: grid;
+    place-items: center;
+    width: 35px;
+    height: 35px;
+    border-radius: 11px;
+    background: var(--lime);
+    color: var(--ink);
+}
+
+.brand-name {
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.avatar-button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--ink);
+}
+
+.app-main {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+h1 {
+    font-size: clamp(28px, 9.25vw, 36px);
+    line-height: 43px;
+    font-weight: 700;
+}
+
+.page-title-small {
+    font-size: clamp(23px, 7.4vw, 29px);
+    line-height: 1.2;
+}
+
+.page-heading p {
+    margin-top: 3px;
+    line-height: 16px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--light-muted);
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 14px;
+    border-radius: 18px;
+    background: var(--card);
+}
+
+.card-title {
+    font-size: 20px;
+    line-height: 24px;
+    font-weight: 700;
+}
+
+.card-text {
+    font-size: 13px;
+    color: var(--light-muted);
+    font-weight: 500;
+    line-height: 16px;
+}
+
+.button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: 18px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.button-lime {
+    background: var(--lime);
+    color: var(--ink);
+}
+
+.bottom-nav {
+    position: fixed;
+    left: 50%;
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    width: calc(100% - 30px);
+    max-width: 450px;
+    height: var(--nav-height);
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 4px;
+    padding: 5px 10px;
+    border-radius: 23px;
+    background: var(--night-2);
+    box-shadow: 0 5px 12px rgb(0 0 0 / 0.16);
+}
+
+.bottom-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    border-radius: 19px;
+    font-size: 11px;
+    line-height: 13px;
+    font-weight: 600;
+    color: var(--white);
+}
+
+.bottom-nav-item[aria-current="page"] {
+    background: var(--lime);
+    color: var(--ink);
+}
+
+a:focus-visible {
+    outline: 2px solid var(--lime);
+    outline-offset: 2px;
 }
